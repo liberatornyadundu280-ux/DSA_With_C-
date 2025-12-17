@@ -39,8 +39,10 @@ class mapVec{
     {
         hashNode *newNode = new hashNode(key,value);
         int index=hashCode(key);
-        while(Vmap[index]!=nullptr||Vmap[index]!=dummy/*||Vmap[index]->key!=key*/){// commented par works if we do no want collisions so we replace the current element with the new one.
+        int i=0;
+        while(Vmap[index]!=nullptr||Vmap[index]!=dummy && i<=capacity/*||Vmap[index]->key!=key*/){// commented par works if we do no want collisions so we replace the current element with the new one.
             ++index%=capacity;
+            i++;
         }
         if(Vmap[index]==nullptr||Vmap[index]->key==-1) s++;
         Vmap[index]=newNode;
