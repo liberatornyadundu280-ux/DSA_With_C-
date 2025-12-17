@@ -17,6 +17,78 @@ public:
 };
 
 // class for hash map implementation
+class mapVec{
+    vector<hashNode*>Vmap;
+    hashNode *dummy;
+    int s;// use to keep track of number of element in out hash table
+    int capacity=20;
+    public:
+    mapVec()
+    {
+        capacity=20;
+        s=0;
+        for(int i=0;i<capacity;i++)
+        Vmap.push_back(nullptr);
+        dummy=new hashNode(-1,-1);
+    }
+    int hashCode(int key)
+    {
+        return key%capacity;
+    }
+    void insert(int key,int value)
+    {
+        hashNode *newNode = new hashNode(key,value);
+        int index=hashCode(key);
+        while(Vmap[index]!=nullptr||Vmap[index]!=dummy/*||Vmap[index]->key!=key*/){// commented par works if we do no want collisions so we replace the current element with the new one.
+            ++index%=capacity;
+        }
+        if(Vmap[index]==nullptr||Vmap[index]->key==-1) s++;
+        Vmap[index]=newNode;
+    }
+    void remove(int key){
+        int index=hashCode(key);
+        int start=index;
+         while(Vmap[index]!=nullptr && index!=start ){ 
+            if(Vmap[index]->key==key) break;
+                 ++index%=capacity;
+        }
+        if(Vmap[index]==nullptr||Vmap[index]->key==-1)
+        cout<<"key does not belong to the table\n";
+        else{
+        Vmap[index]=dummy;
+        cout<<"item removed\n";
+        s--;
+    }
+    }
+    int getValue(int key){
+        if(!sizeOfMap()) return -1;
+         int index=hashCode(key);
+         int start=index;
+         while(Vmap[index]!=nullptr && index!=start){ 
+            if(Vmap[index]->key==key){
+                return Vmap[index]->value;
+            }
+                 ++index%=capacity;
+        }
+        return -1;
+    }
+    int sizeOfMap(){
+        return s;
+    }
+    bool isEmpty(){
+        return s==0;
+    }
+    void display()
+    {
+         for (int i = 0; i < capacity; i++) {
+            if (Vmap[i] != NULL && Vmap[i]->key != -1)
+                cout  << Vmap[i]->key << " "
+                         << Vmap[i]->value << endl;
+        }
+    }
+};
+
+
 class hashMap {
     hashNode** arr;
     int capacity;
